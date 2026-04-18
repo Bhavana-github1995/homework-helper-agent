@@ -1,4 +1,4 @@
-﻿"""
+"""
 📚 Homework Helper Agent
 Streamlit + LangChain + ChatGroq + FAISS RAG
 """
@@ -19,9 +19,9 @@ st.set_page_config(
 
 # ── Environment ───────────────────────────────────────────────────────────────
 load_dotenv()
-groq_api_key = os.getenv("GROQ_API_KEY", "").strip()
+groq_api_key = os.getenv("GROQ_API_KEY", "") or st.secrets.get("GROQ_API_KEY", "")
 
-if not groq_api_key or groq_api_key == "your_groq_api_key_here":
+if not groq_api_key:
     st.error(
         "⚠️ No valid GROQ_API_KEY found. "
         "Add your key to the `.env` file and restart."
